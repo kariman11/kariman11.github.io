@@ -47,3 +47,26 @@ if (fab && fabMain) {
     document.addEventListener('click', e => { if (!fab.contains(e.target)) setOpen(false); });
     document.addEventListener('keydown', e => { if (e.key === 'Escape') setOpen(false); });
 }
+
+// Light / dark mode
+const themeBtn = document.getElementById('themeToggle');
+const root = document.documentElement;
+const syncThemeLabel = () => {
+    const dark = root.getAttribute('data-theme') === 'dark';
+    themeBtn.setAttribute('aria-label', dark ? 'Switch to light mode' : 'Switch to dark mode');
+};
+if (themeBtn) {
+    syncThemeLabel();
+    themeBtn.addEventListener('click', () => {
+        const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        root.setAttribute('data-theme', next);
+        localStorage.setItem('theme', next);
+        syncThemeLabel();
+    });
+    window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', e => {
+        if (!localStorage.getItem('theme')) {
+            root.setAttribute('data-theme', e.matches ? 'dark' : 'light');
+            syncThemeLabel();
+        }
+    });
+}
