@@ -32,3 +32,18 @@ if ('IntersectionObserver' in window) {
 } else {
     items.forEach(el => el.classList.add('in'));
 }
+
+// Contact floating menu
+const fab = document.getElementById('contactFab');
+const fabMain = document.getElementById('fabMain');
+if (fab && fabMain) {
+    const setOpen = open => {
+        fab.classList.toggle('open', open);
+        fabMain.setAttribute('aria-expanded', String(open));
+        fabMain.setAttribute('aria-label', open ? 'Close contact options' : 'Contact me');
+    };
+    fabMain.addEventListener('click', e => { e.stopPropagation(); setOpen(!fab.classList.contains('open')); });
+    fab.querySelectorAll('.fab-option').forEach(a => a.addEventListener('click', () => setOpen(false)));
+    document.addEventListener('click', e => { if (!fab.contains(e.target)) setOpen(false); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') setOpen(false); });
+}
