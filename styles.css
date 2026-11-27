@@ -195,9 +195,9 @@ ul, ol { list-style: none; }
     .nav-links .nav-cta, .nav.scrolled .nav-links .nav-cta { border: 0; color: var(--accent); }
     .hero { padding-top: 110px; }
     .hero-grid { grid-template-columns: 1fr; gap: 36px; }
-    .hero-photo { justify-self: start; order: -1; }
-    .hero-photo img { width: 200px; height: 200px; border-radius: 20px; }
-    .photo-badge { position: static; margin-top: 12px; display: inline-flex; white-space: nowrap; }
+    .hero-photo { justify-self: center; order: -1; width: min(320px, 100%); margin-bottom: 18px; }
+    .hero-photo img { width: 100%; height: auto; aspect-ratio: 1 / 1; border-radius: 22px; }
+    .photo-badge { left: 50%; bottom: -18px; transform: translateX(-50%); white-space: nowrap; }
     .metrics { grid-template-columns: repeat(2, 1fr); }
     .teams, .work-grid, .contact-inner { grid-template-columns: 1fr; }
     .timeline > li { grid-template-columns: 1fr; gap: 6px; }
