@@ -145,7 +145,7 @@ ul, ol { list-style: none; }
 .tool { padding: 24px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--card); display: flex; flex-direction: column; }
 .tool-feature { grid-column: span 2; background: linear-gradient(135deg, var(--feature-a), var(--feature-b)); border-color: var(--feature-line); }
 .tool-tag { display: inline-block; font-size: .75rem; font-weight: 700; color: var(--tag-ink); background: var(--tag-bg); padding: 3px 10px; border-radius: 999px; margin-bottom: 12px; align-self: flex-start; }
-.tool h3 { font-size: 1.08rem; margin-bottom: 8px; }
+.tool h3 { font-size: 1.08rem; margin: 12px 0 8px; }
 .tool p { color: var(--muted); font-size: .94rem; flex: 1; }
 .tool .tags { margin-top: 14px; }
 
